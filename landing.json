@@ -33,6 +33,9 @@
     }
   ],
   "versions": {
+    "zork1": {
+      "summary": "The working copy, where new work lands first. Everything in v3, with changes in progress toward v4: richer descriptions, a more forgiving parser and quality-of-life polish. It changes as work goes on; the numbered versions are frozen."
+    },
     "zork1-v3": {
       "summary": "Intentionally diverging from the original, leaning into what Inform 7 does best. Sound and atmospheric CSS visuals transform the player into an immersive experience.",
       "features": [
