@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <title>Zork I - The Great Underground Empire</title>
 <meta name="viewport" content="width=device-width, user-scalable=no">
-<link rel="stylesheet" href="lib/parchment/parchment.css?v=1798737976">
-<link rel="stylesheet" href="lib/parchment/main.css?v=1798737976">
-<link rel="stylesheet" href="mood.css?v=1798737976">
+<link rel="stylesheet" href="lib/parchment/parchment.css?v=1798902937">
+<link rel="stylesheet" href="lib/parchment/main.css?v=1798902937">
+<link rel="stylesheet" href="mood.css?v=1798902937">
 
-<script src="lib/parchment/sound-control.js?v=1798737976"></script>
-<script src="lib/parchment/jquery.min.js?v=1798737976"></script>
-<script src="lib/parchment/ie.js?v=1798737976" nomodule></script>
+<script src="lib/parchment/sound-control.js?v=1798902937"></script>
+<script src="lib/parchment/jquery.min.js?v=1798902937"></script>
+<script src="lib/parchment/ie.js?v=1798902937" nomodule></script>
 <script>
     // story_name is REQUIRED — parchment.js calls .substring() on it to detect
     // the file type (.ulx.js, .gblorb.js, .z3.js). Without it you get:
@@ -23,8 +23,8 @@
         do_vm_autosave: 1,
     };
 </script>
-<script src="lib/parchment/parchment.js?v=1798737976"></script>
-<script src="lib/parchment/resourcemap.js?v=1798737976"></script>
+<script src="lib/parchment/parchment.js?v=1798902937"></script>
+<script src="lib/parchment/resourcemap.js?v=1798902937"></script>
 <script>
     window.addEventListener('pageshow', function(e) {
         if (e.persisted) { window.location.reload(); }
@@ -250,6 +250,7 @@
 
   var lastNodeText = '';
   var eggFlashCooldown = false;
+  var lastCommand = '';   // the last line the player typed
 
   function triggerEggFlash() {
     if (eggFlashCooldown) return;
@@ -322,8 +323,15 @@
             if (/^taken\.?$/i.test(text) && /\begg\b/.test(lastNodeText)) {
               triggerTreeSway();
             }
-            // Egg in trophy case — golden explosion
-            if (/\begg\b/i.test(text) && /\btrophy case\b/i.test(text)) {
+            // What the player typed last, for the "put all" form below
+            if (node.classList.contains('Style_input') || node.querySelector('.Style_input')) {
+              lastCommand = text.toLowerCase();
+            }
+            // Egg in trophy case — golden explosion. Only when the game says it went
+            // in: the typed command and a refusal ("The trophy case is closed.")
+            // name the egg and the case too, and must not set it off.
+            if (/\bYou put the [^.]*\begg\b[^.]* into the trophy case\./i.test(text) ||
+                (/\begg: Done\./i.test(text) && /\bcase\b/.test(lastCommand))) {
               triggerEggFlash();
             }
             // Sword glow

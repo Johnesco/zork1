@@ -249,6 +249,7 @@
 
   var lastNodeText = '';
   var eggFlashCooldown = false;
+  var lastCommand = '';   // the last line the player typed
 
   function triggerEggFlash() {
     if (eggFlashCooldown) return;
@@ -321,8 +322,15 @@
             if (/^taken\.?$/i.test(text) && /\begg\b/.test(lastNodeText)) {
               triggerTreeSway();
             }
-            // Egg in trophy case — golden explosion
-            if (/\begg\b/i.test(text) && /\btrophy case\b/i.test(text)) {
+            // What the player typed last, for the "put all" form below
+            if (node.classList.contains('Style_input') || node.querySelector('.Style_input')) {
+              lastCommand = text.toLowerCase();
+            }
+            // Egg in trophy case — golden explosion. Only when the game says it went
+            // in: the typed command and a refusal ("The trophy case is closed.")
+            // name the egg and the case too, and must not set it off.
+            if (/\bYou put the [^.]*\begg\b[^.]* into the trophy case\./i.test(text) ||
+                (/\begg: Done\./i.test(text) && /\bcase\b/.test(lastCommand))) {
               triggerEggFlash();
             }
             // Sword glow
